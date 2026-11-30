@@ -147,7 +147,7 @@ body {
   inset: 0;
   width: 100%; height: 100%;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center top;
   transform: scale(1.05);
   transition: transform 7s ease-out;
 }
@@ -359,7 +359,7 @@ h2.section-title em { font-style: italic; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center center;
+  object-position: center top;
   display: block;
   transition: transform 0.6s ease;
 }
@@ -538,7 +538,7 @@ h2.section-title em { font-style: italic; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center center;
+  object-position: center top;
   display: block;
   transition: transform 0.4s ease;
 }
@@ -557,6 +557,32 @@ h2.section-title em { font-style: italic; }
   border-radius: 3px;
 }
 .port-item:first-child .port-photo { aspect-ratio: 1; }
+.port-video {
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  position: relative;
+  background: #1a1410;
+}
+.port-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.port-video {
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  position: relative;
+  background: #1a1410;
+}
+.port-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 .port-insta {
   width: 100%;
   aspect-ratio: 1;
@@ -1170,17 +1196,17 @@ footer {
 
     <div class="port-grid reveal">
       <div class="port-item"><div class="port-photo"><img src="images/portfolio-featured.jpg" alt="Bentley and Romeo" loading="lazy"><span class="port-photo-label">B&amp;R Featured</span></div></div>
-      <div class="port-item"><div class="port-insta">
-        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DXjlYhyjkWT/" data-instgrm-version="14" style="width:100%;margin:0;border:none;min-width:0;"></blockquote>
+      <div class="port-item"><div class="port-video">
+        <video src="images/portfolio-ugc.mp4" autoplay muted loop playsinline></video>
         <span class="port-photo-label">UGC</span>
       </div></div>
       <div class="port-item"><div class="port-photo" style="aspect-ratio:1"><img src="images/portfolio-chewy.jpg" alt="Bentley and Romeo at Chewy Claus" loading="lazy"><span class="port-photo-label">Lifestyle</span></div></div>
-      <div class="port-item"><div class="port-insta">
-        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DXh5N7IEkw9/" data-instgrm-version="14" style="width:100%;margin:0;border:none;min-width:0;"></blockquote>
+      <div class="port-item"><div class="port-video">
+        <video src="images/portfolio-reel.mp4" autoplay muted loop playsinline></video>
         <span class="port-photo-label">Reel</span>
       </div></div>
-      <div class="port-item"><div class="port-insta">
-        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/C4beLT7ukpD/" data-instgrm-version="14" style="width:100%;margin:0;border:none;min-width:0;"></blockquote>
+      <div class="port-item"><div class="port-video">
+        <video src="images/portfolio-lifestyle.mp4" autoplay muted loop playsinline></video>
         <span class="port-photo-label">Travel</span>
       </div></div>
       <div class="port-item"><div class="port-photo" style="aspect-ratio:1"><img src="images/portfolio-supplements.jpg" alt="Bentley with supplements" loading="lazy"><span class="port-photo-label">UGC &amp; Product</span></div></div>

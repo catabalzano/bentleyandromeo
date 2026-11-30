@@ -803,6 +803,13 @@ h2.section-title em { font-style: italic; }
   font-style: italic;
   color: rgba(24,18,14,0.08);
   border-bottom: 1px solid rgba(24,18,14,0.06);
+  overflow: hidden;
+}
+.fav-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 .fav-card-body { padding: 20px; }
 .fav-card-name {
@@ -1263,16 +1270,15 @@ footer {
 
     <div class="fav-grid reveal" style="transition-delay:0.2s">
       <div class="fav-card">
-        <div class="fav-card-img">🍠</div>
+        <div class="fav-card-img"><img src="images/fav-pup-cups.jpg" alt="Bentley and Romeo sharing a Starbucks pup cup"></div>
         <div class="fav-card-body">
-          <div class="fav-card-name">Sweet Potato Chews</div>
-          <span class="fav-card-who">Romeo's pick · Food &amp; Treats</span>
-          <p class="fav-card-desc">Romeo's daily non-negotiable. Single ingredient, easy to source, and he has never once turned one down.</p>
-          <a href="#" class="fav-card-link">View product →</a>
+          <div class="fav-card-name">Pup Cups &amp; Snack Stops</div>
+          <span class="fav-card-who">Both · Food &amp; Treats</span>
+          <p class="fav-card-desc">The one thing they always agree on. Bentley and Romeo will share almost anything — but pup cups bring out full cooperation.</p>
         </div>
       </div>
       <div class="fav-card">
-        <div class="fav-card-img">🧸</div>
+        <div class="fav-card-img"><img src="images/fav-romeo-chicken.jpg" alt="Romeo with his Chicken in a Bikini toy"></div>
         <div class="fav-card-body">
           <div class="fav-card-name">Chicken in a Bikini Toy</div>
           <span class="fav-card-who">Romeo's pick · Toys &amp; Enrichment</span>
@@ -1281,7 +1287,7 @@ footer {
         </div>
       </div>
       <div class="fav-card">
-        <div class="fav-card-img">🎡</div>
+        <div class="fav-card-img"><img src="images/fav-bentley-wheel.jpg" alt="Bentley with his rubber wheel toy"></div>
         <div class="fav-card-body">
           <div class="fav-card-name">Rubber Wheel Toy</div>
           <span class="fav-card-who">Bentley's pick · Toys &amp; Enrichment</span>

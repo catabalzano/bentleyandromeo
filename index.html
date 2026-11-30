@@ -1181,12 +1181,13 @@ footer {
   background: #18120E;
   border-top: 1px solid rgba(245,240,232,0.1);
   padding: 18px max(24px, env(safe-area-inset-left,0px)) max(18px, env(safe-area-inset-bottom,0px));
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 14px;
 }
+#cookie-banner.visible { display: flex; }
 #cookie-banner p {
   font-family: var(--body);
   font-size: 11px;
@@ -1570,7 +1571,7 @@ footer {
 </footer>
 
 <!-- COOKIE BANNER -->
-<div id="cookie-banner" hidden>
+<div id="cookie-banner">
   <p>We use cookies to improve your experience and analyze site traffic. By clicking "Accept," you consent to our use of cookies. <a href="/privacy">Learn more</a>.</p>
   <div class="cookie-btns">
     <button class="cookie-decline" id="cookie-decline">Decline</button>
@@ -1584,20 +1585,20 @@ footer {
   var banner = document.getElementById('cookie-banner');
   var accepted = null;
   try { accepted = localStorage.getItem('br_cookie_consent'); } catch(e) {}
-  if (!accepted) { banner.hidden = false; }
+  if (!accepted) { banner.classList.add('visible'); }
 
   document.getElementById('cookie-accept').addEventListener('click', function() {
     try { localStorage.setItem('br_cookie_consent', 'accepted'); } catch(e) {}
-    banner.hidden = true;
+    banner.classList.remove('visible');
   });
   document.getElementById('cookie-decline').addEventListener('click', function() {
     try { localStorage.setItem('br_cookie_consent', 'declined'); } catch(e) {}
-    banner.hidden = true;
+    banner.classList.remove('visible');
   });
   document.getElementById('cookie-prefs-link').addEventListener('click', function(e) {
     e.preventDefault();
     try { localStorage.removeItem('br_cookie_consent'); } catch(e) {}
-    banner.hidden = false;
+    banner.classList.add('visible');
   });
 })();
 

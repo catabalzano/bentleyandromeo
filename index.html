@@ -1084,14 +1084,62 @@ h2.section-title em { font-style: italic; }
 /* ── FOOTER ── */
 footer {
   background: #18120E;
-  padding: 48px max(40px, env(safe-area-inset-left,0px)) max(48px, env(safe-area-inset-bottom,0px));
+  padding: 48px max(40px, env(safe-area-inset-left,0px)) 0;
+  border-top: 1px solid rgba(245,240,232,0.06);
+}
+.foot-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 20px;
-  border-top: 1px solid rgba(245,240,232,0.06);
+  padding-bottom: 40px;
 }
+.foot-bottom {
+  border-top: 1px solid rgba(245,240,232,0.06);
+  padding: 20px 0 max(32px, env(safe-area-inset-bottom,0px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.foot-copy {
+  font-family: var(--body);
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  color: rgba(245,240,232,0.2);
+}
+.foot-legal {
+  display: flex;
+  gap: 18px;
+  list-style: none;
+  flex-wrap: wrap;
+}
+.foot-legal a {
+  font-family: var(--body);
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  color: rgba(245,240,232,0.2);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.foot-legal a:hover { color: rgba(245,240,232,0.5); }
+.foot-credit {
+  font-family: var(--body);
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  color: rgba(245,240,232,0.2);
+}
+.foot-credit a {
+  color: rgba(245,240,232,0.35);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.foot-credit a:hover { color: rgba(245,240,232,0.6); }
 .foot-logo {
   font-family: var(--script);
   font-size: 22px;
@@ -1122,6 +1170,70 @@ footer {
   text-decoration: none;
   opacity: 0.8;
 }
+
+/* Cookie banner */
+#cookie-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background: #18120E;
+  border-top: 1px solid rgba(245,240,232,0.1);
+  padding: 18px max(24px, env(safe-area-inset-left,0px)) max(18px, env(safe-area-inset-bottom,0px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+#cookie-banner p {
+  font-family: var(--body);
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(245,240,232,0.5);
+  line-height: 1.6;
+  margin: 0;
+  max-width: 640px;
+}
+#cookie-banner p a {
+  color: rgba(245,240,232,0.7);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.cookie-btns {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.cookie-accept {
+  font-family: var(--body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--clay);
+  color: #F5F0E8;
+  border: none;
+  padding: 8px 18px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.cookie-accept:hover { opacity: 0.85; }
+.cookie-decline {
+  font-family: var(--body);
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: transparent;
+  color: rgba(245,240,232,0.4);
+  border: 1px solid rgba(245,240,232,0.15);
+  padding: 8px 18px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.cookie-decline:hover { color: rgba(245,240,232,0.7); border-color: rgba(245,240,232,0.3); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -1443,18 +1555,61 @@ footer {
 
 <!-- FOOTER -->
 <footer>
-  <a href="#top" class="foot-logo">Bentley &amp; Romeo</a>
-  <ul class="foot-links">
-    <li><a href="#meet">Meet Ben &amp; Ro</a></li>
-    <li><a href="#portfolio">Portfolio</a></li>
-    <li><a href="#work">Work With Us</a></li>
-    <li><a href="#favorites">Our Favorites</a></li>
-    <li><a href="#brand">The Brand</a></li>
-  </ul>
-  <a href="https://www.instagram.com/itsbentleyandromeo/" target="_blank" class="foot-ig">@itsbentleyandromeo</a>
+  <div class="foot-top">
+    <a href="#top" class="foot-logo">Bentley &amp; Romeo</a>
+    <ul class="foot-links">
+      <li><a href="#meet">Meet Ben &amp; Ro</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#work">Work With Us</a></li>
+      <li><a href="#favorites">Our Favorites</a></li>
+      <li><a href="#brand">The Brand</a></li>
+    </ul>
+    <a href="https://www.instagram.com/itsbentleyandromeo/" target="_blank" class="foot-ig">@itsbentleyandromeo</a>
+  </div>
+  <div class="foot-bottom">
+    <span class="foot-copy">&copy; 2026 Bentley &amp; Romeo &middot; Cata Balzano Inc. All rights reserved.</span>
+    <ul class="foot-legal">
+      <li><a href="/terms">Terms &amp; Conditions</a></li>
+      <li><a href="/privacy">Privacy Policy</a></li>
+      <li><a href="/affiliates">Affiliate Disclosure</a></li>
+      <li><a href="#" id="cookie-prefs-link">Cookie Preferences</a></li>
+    </ul>
+    <span class="foot-credit">Design by <a href="https://byposhpixel.com/" target="_blank" rel="noopener">Posh Pixel</a> &middot; Powered by <a href="https://bycontentbeast.com/" target="_blank" rel="noopener">Content Beast</a></span>
+  </div>
 </footer>
 
+<!-- COOKIE BANNER -->
+<div id="cookie-banner" hidden>
+  <p>We use cookies to improve your experience and analyze site traffic. By clicking "Accept," you consent to our use of cookies. <a href="/privacy">Learn more</a>.</p>
+  <div class="cookie-btns">
+    <button class="cookie-decline" id="cookie-decline">Decline</button>
+    <button class="cookie-accept" id="cookie-accept">Accept</button>
+  </div>
+</div>
+
 <script>
+// Cookie banner
+(function() {
+  var banner = document.getElementById('cookie-banner');
+  var accepted = null;
+  try { accepted = localStorage.getItem('br_cookie_consent'); } catch(e) {}
+  if (!accepted) { banner.hidden = false; }
+
+  document.getElementById('cookie-accept').addEventListener('click', function() {
+    try { localStorage.setItem('br_cookie_consent', 'accepted'); } catch(e) {}
+    banner.hidden = true;
+  });
+  document.getElementById('cookie-decline').addEventListener('click', function() {
+    try { localStorage.setItem('br_cookie_consent', 'declined'); } catch(e) {}
+    banner.hidden = true;
+  });
+  document.getElementById('cookie-prefs-link').addEventListener('click', function(e) {
+    e.preventDefault();
+    try { localStorage.removeItem('br_cookie_consent'); } catch(e) {}
+    banner.hidden = false;
+  });
+})();
+
 // Nav scroll
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => {

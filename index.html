@@ -960,13 +960,28 @@ h2.section-title em { font-style: italic; }
 /* ── INSTAGRAM ── */
 .instagram {
   background: var(--cream-dark);
-  padding: 100px 0;
+  padding: 100px 0 0;
 }
+.ig-header-wrap { padding-bottom: 40px; }
+.ig-handle-inline {
+  font-family: var(--body);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--clay);
+  text-decoration: none;
+  vertical-align: middle;
+  margin-left: 14px;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+.ig-handle-inline:hover { opacity: 1; }
 .ig-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 2px;
-  margin: 40px 0 32px;
+  margin: 0;
 }
 @media (max-width: 600px) { .ig-grid { grid-template-columns: repeat(3, 1fr); } }
 .ig-ph {
@@ -1018,7 +1033,7 @@ h2.section-title em { font-style: italic; }
 
 /* ── KIARA ── */
 .kiara {
-  background: var(--ink);
+  background: #18120E;
   padding: 72px 0;
   text-align: center;
   border-top: 1px solid rgba(245,240,232,0.06);
@@ -1061,7 +1076,7 @@ h2.section-title em { font-style: italic; }
 
 /* ── FOOTER ── */
 footer {
-  background: var(--ink);
+  background: #18120E;
   padding: 48px max(40px, env(safe-area-inset-left,0px)) max(48px, env(safe-area-inset-bottom,0px));
   display: flex;
   align-items: center;
@@ -1401,15 +1416,12 @@ footer {
 
 <!-- INSTAGRAM -->
 <section class="instagram">
-  <div class="section-wrap">
+  <div class="section-wrap ig-header-wrap">
     <span class="section-label">Follow along</span>
-    <h2 class="section-title reveal">On <em>Instagram.</em></h2>
-    <div class="ig-grid reveal" id="ig-feed" style="transition-delay:0.1s">
-      <!-- Posts loaded dynamically from Behold -->
-    </div>
-    <div class="ig-cta-row reveal" style="transition-delay:0.2s">
-      <a href="https://www.instagram.com/itsbentleyandromeo/" target="_blank" rel="noopener" class="ig-follow">Follow @itsbentleyandromeo</a>
-    </div>
+    <h2 class="section-title reveal">On <em>Instagram.</em> <a href="https://www.instagram.com/itsbentleyandromeo/" target="_blank" rel="noopener" class="ig-handle-inline">@itsbentleyandromeo</a></h2>
+  </div>
+  <div class="ig-grid reveal" id="ig-feed" style="transition-delay:0.1s">
+    <!-- Posts loaded dynamically from Behold -->
   </div>
 </section>
 

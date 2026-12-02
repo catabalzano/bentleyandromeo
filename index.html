@@ -1,5 +1,10 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bentley & Romeo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2318120E'/%3E%3Cellipse cx='16' cy='20' rx='6' ry='5' fill='%23F5F0E8'/%3E%3Cellipse cx='9.5' cy='13.5' rx='2.5' ry='2' fill='%23F5F0E8'/%3E%3Cellipse cx='14' cy='11.5' rx='2.5' ry='2' fill='%23F5F0E8'/%3E%3Cellipse cx='18.5' cy='11.5' rx='2.5' ry='2' fill='%23F5F0E8'/%3E%3Cellipse cx='23' cy='13.5' rx='2.5' ry='2' fill='%23F5F0E8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Cedarville+Cursive&display=swap">
 
@@ -20,18 +25,7 @@
   --body:       'DM Sans', system-ui, sans-serif;
   --script:     'Cedarville Cursive', cursive;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --ink: #F5F0E8; --ink-mid: #C5B9AA; --ink-soft: #8A7E76;
-    --cream: #18120E; --cream-dark: #221A13; --white: #1A1410;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --ink: #F5F0E8; --ink-mid: #C5B9AA; --ink-soft: #8A7E76;
-  --cream: #18120E; --cream-dark: #221A13; --white: #1A1410;
-  color-scheme: dark;
-}
+:root { color-scheme: light; }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -177,6 +171,11 @@ body {
   text-align: center;
 }
 .nav-drawer a:hover { opacity: 1; }
+.nav-hamburger.open { position: fixed; top: calc(env(safe-area-inset-top,0px) + 30px); right: max(20px, env(safe-area-inset-right,0px)); transform: none; z-index: 210; }
+#nav .nav-hamburger.open span { background: var(--cream); }
+body.menu-open { overflow: hidden; }
+body.menu-open #nav { z-index: 220; background: transparent; box-shadow: none; }
+body.menu-open #nav .nav-logo { visibility: hidden; }
 
 @media (max-width: 680px) {
   .nav-links { display: none; }
@@ -184,6 +183,16 @@ body {
   #nav { background: transparent; padding: 20px max(20px, env(safe-area-inset-left,0px)); position: relative; }
   #nav.scrolled { background: var(--ink); }
   .nav-hamburger { display: flex; }
+}
+/* Nav: cream bar with ink logo once scrolled, and always on mobile */
+#nav, #nav.scrolled { background: var(--cream); box-shadow: 0 1px 0 rgba(24,18,14,0.08); }
+#nav .nav-logo, #nav .nav-links a, #nav .nav-cta { color: var(--ink); }
+#nav .nav-hamburger span { background: var(--ink); }
+@media (max-width: 680px) {
+  #nav, #nav.scrolled { background: var(--cream); }
+  .nav-logo { color: var(--ink); font-size: 30px; padding: 0; }
+  #nav.scrolled .nav-logo { font-size: 30px; }
+  .nav-hamburger span { background: var(--ink); }
 }
 
 /* ── HERO ── */
@@ -228,6 +237,13 @@ body {
   .hero-title { font-size: clamp(42px, 11vw, 72px); margin-bottom: 24px; }
   .hero-ctas { flex-direction: column; align-items: flex-start; gap: 10px; }
   .btn-primary, .btn-ghost-light { width: 100%; text-align: center; padding: 15px 24px; font-size: 13px; }
+}
+@media (max-width: 768px) {
+  .hero { height: auto; min-height: 0; display: block; }
+  .hero-img { position: relative; inset: auto; height: auto; object-fit: contain; transform: none; transition: none; display: block; }
+  .hero-img.loaded { transform: none; }
+  .hero-scrim { display: none; }
+  .hero-content { position: static; inset: auto; padding: 16px 20px; background: var(--ink); align-items: center; }
 }
 .hero-eyebrow {
   font-family: var(--body);
@@ -388,15 +404,15 @@ h2.section-title em { font-style: italic; }
 
 /* ── MEET BEN & RO ── */
 .meet { background: var(--ink); padding: 0; }
-.meet-intro-band { padding: clamp(80px,10vw,130px) 0 56px; text-align: center; }
+.meet-intro-band { padding: 48px 0 32px; text-align: center; background: var(--ink); }
 .meet-tagline { font-family: var(--display); font-size: clamp(44px,7vw,86px); font-style: italic; font-weight: 400; color: var(--cream); line-height: 1.0; letter-spacing: -0.01em; margin-bottom: 20px; text-wrap: balance; }
-.meet-sub { font-family: var(--body); font-size: 15px; font-weight: 300; color: rgba(245,240,232,0.45); max-width: 46ch; margin: 0 auto; line-height: 1.8; }
-.dogs-split { display: grid; grid-template-columns: 1fr 1fr; height: clamp(560px,80vh,900px); }
-@media (max-width: 680px) { .dogs-split { grid-template-columns: 1fr; height: auto; } }
+.meet-sub { font-family: var(--body); font-size: 15px; font-weight: 300; color: rgba(245,240,232,0.75); max-width: 46ch; margin: 0 auto; line-height: 1.8; }
+.dogs-split { display: grid; grid-template-columns: 1fr 1fr; }
+@media (max-width: 680px) { .dogs-split { grid-template-columns: 1fr; } }
 .dog-panel { position: relative; overflow: hidden; }
-.dog-panel img { width:100%; height:100%; object-fit:cover; object-position:center 15%; display:block; transition: transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94); }
+.dog-panel img { width:100%; height:auto; display:block; transition: transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94); }
 .dog-panel:hover img { transform: scale(1.04); }
-.dog-panel-overlay { position:absolute; inset:0; background: linear-gradient(to top, rgba(24,18,14,0.92) 0%, rgba(24,18,14,0.38) 45%, rgba(24,18,14,0.04) 100%); display:flex; flex-direction:column; justify-content:flex-end; padding:44px 40px; transition: background 0.5s; }
+.dog-panel-overlay { position:absolute; bottom:0; left:0; right:0; background: linear-gradient(to top, rgba(24,18,14,0.92) 0%, rgba(24,18,14,0.38) 45%, transparent 100%); display:flex; flex-direction:column; justify-content:flex-end; padding:44px 40px; transition: background 0.5s; }
 .dog-panel:hover .dog-panel-overlay { background: linear-gradient(to top, rgba(24,18,14,0.96) 0%, rgba(24,18,14,0.52) 50%, rgba(24,18,14,0.1) 100%); }
 .dog-panel-num { font-family:var(--display); font-size:11px; font-style:italic; color:var(--clay); letter-spacing:0.08em; margin-bottom:10px; }
 .dog-panel-vibe { font-family:var(--body); font-size:10px; font-weight:500; letter-spacing:0.18em; text-transform:uppercase; color:rgba(245,240,232,0.45); margin-bottom:8px; }
@@ -1735,5 +1751,20 @@ function handleEmail(e) {
       });
     })
     .catch(function() {});
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('nav-hamburger'), drawer=document.getElementById('nav-drawer');
+  if(!btn||!drawer) return;
+  function set(open){
+    btn.classList.toggle('open',open); drawer.classList.toggle('open',open);
+    document.body.classList.toggle('menu-open',open);
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.setAttribute('aria-label',open?'Close menu':'Open menu');
+  }
+  btn.addEventListener('click',function(){ set(!drawer.classList.contains('open')); });
+  drawer.addEventListener('click',function(e){ if(e.target===drawer||e.target.tagName==='A') set(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') set(false); });
 })();
 </script>

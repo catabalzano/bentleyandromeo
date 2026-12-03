@@ -184,15 +184,17 @@ body.menu-open #nav .nav-logo { visibility: hidden; }
   #nav.scrolled { background: var(--ink); }
   .nav-hamburger { display: flex; }
 }
-/* Nav: cream bar with ink logo once scrolled, and always on mobile */
-#nav, #nav.scrolled { background: var(--cream); box-shadow: 0 1px 0 rgba(24,18,14,0.08); }
-#nav .nav-logo, #nav .nav-links a, #nav .nav-cta { color: var(--ink); }
-#nav .nav-hamburger span { background: var(--ink); }
+/* Nav: see-through over the photo; slim solid bar only once scrolled */
+#nav { padding-top: 16px; padding-bottom: 16px; }
+#nav::before { content: ""; position: absolute; inset: 0 0 -40px; background: linear-gradient(to bottom, rgba(24,18,14,0.42), rgba(24,18,14,0)); pointer-events: none; z-index: -1; transition: opacity 0.3s; }
+#nav.scrolled::before { opacity: 0; }
+.nav-logo { font-size: 36px; }
+#nav.scrolled { background: var(--ink); padding-top: 6px; padding-bottom: 6px; }
+#nav.scrolled .nav-logo { font-size: 26px; }
 @media (max-width: 900px) {
-  #nav, #nav.scrolled { background: var(--cream); }
-  .nav-logo { color: var(--ink); font-size: 30px; padding: 0; }
-  #nav.scrolled .nav-logo { font-size: 30px; }
-  .nav-hamburger span { background: var(--ink); }
+  #nav { position: fixed; padding-top: 10px; padding-bottom: 10px; }
+  .nav-logo, #nav.scrolled .nav-logo { font-size: 26px; padding: 0; }
+  #nav.scrolled { padding-top: 6px; padding-bottom: 6px; }
 }
 
 /* ── HERO ── */

@@ -1820,13 +1820,12 @@ function handleEmail(e) {
     var gutter=Math.max(16, sr.right-(wr.right-parseFloat(getComputedStyle(wrap).paddingRight)));
     var narrow=gutter<80, size=narrow?Math.min(22,gutter-6):40;
     layer.style.setProperty('--paw',size+'px');
-    var gx=w-gutter/2, step=narrow?46:92, side=narrow?3:14;
-    // walk up the right-hand margin, then (on wide screens) veer into the open space beside the title
+    var gx=w-gutter/2, step=narrow?46:100, side=narrow?3:16;
+    // narrow screens: walk up the right-hand margin; wide screens: one diagonal from bottom-left to top-right
     var pts=[], i, t;
-    var turnY=narrow?-20:Math.min(h*0.35,440);
-    for(i=0;i<=200;i++){ t=i/200; pts.push({x:gx, y:(h+20)+(turnY-(h+20))*t}); }
-    if(!narrow){ var cx=gx, cy=Math.max(40,turnY-320), ex=w*0.56, ey=-30;
-      for(i=1;i<=200;i++){ t=i/200; var u=1-t; pts.push({x:u*u*gx+2*u*t*cx+t*t*ex, y:u*u*turnY+2*u*t*cy+t*t*ey}); } }
+    if(narrow){ for(i=0;i<=200;i++){ t=i/200; pts.push({x:gx, y:(h+20)-(h+40)*t}); } }
+    else { var x0=gutter/2, y0=h+20, x1=w-gutter/2, y1=-20;
+      for(i=0;i<=400;i++){ t=i/400; pts.push({x:x0+(x1-x0)*t, y:y0+(y1-y0)*t}); } }
     var len=0, samples=[{i:0,d:0}];
     for(i=1;i<pts.length;i++){ len+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y); samples.push({i:i,d:len}); }
     function pt(idx){ return pts[Math.max(0,Math.min(pts.length-1,idx))]; }

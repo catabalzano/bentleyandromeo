@@ -858,6 +858,12 @@ h2.section-title em { font-style: italic; }
 .portfolio > .section-wrap { position: relative; z-index: 1; }
 .paw-trail { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.32; clip-path: inset(-190px 0 0 0); }
 .paw-trail svg { position: absolute; width: var(--paw, 40px); height: var(--paw, 40px); }
+/* Favorites → leads into the shopping list */
+.fav-next { margin-top: 48px; padding-top: 36px; border-top: 1px solid rgba(24,18,14,0.1); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
+.fav-next-text { margin: 0; font-family: var(--display); font-style: italic; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.3; color: var(--ink); max-width: 30ch; }
+.fav-next-link { font-family: var(--body); font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); text-decoration: none; padding: 15px 26px; border: 1px solid var(--ink); white-space: nowrap; transition: background 0.2s, color 0.2s; }
+.fav-next-link:hover { background: var(--ink); color: var(--cream); }
+.favorites { padding-bottom: 80px; }
 /* ── SHOP ── */
 .shop { background: var(--sage-bg); color: var(--ink); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 760px; }
 .shop-photo { position: relative; overflow: hidden; min-height: 100%; }
@@ -1472,6 +1478,7 @@ footer {
           <div class="fav-card-name">Pup Cups &amp; Snack Stops</div>
           <span class="fav-card-who">Both · Food &amp; Treats</span>
           <p class="fav-card-desc">The one thing they always agree on. Bentley and Romeo will share almost anything — but pup cups bring out full cooperation.</p>
+          <a href="https://catabalzano.com/withlovecata/category/lifestyle/bentley-and-romeo/" class="fav-card-link" target="_blank" rel="noopener">Read on the blog →</a>
         </div>
       </div>
       <div class="fav-card">
@@ -1493,7 +1500,10 @@ footer {
         </div>
       </div>
     </div>
-    <p class="fav-note reveal" style="transition-delay:0.25s">More favorites coming soon. Where applicable, links may be affiliate links — marked when they are. Gifted products are noted. For supplements and food, what works for Ben and Ro may not be right for every dog — check with your vet.</p>
+    <div class="fav-next reveal" style="transition-delay:0.25s">
+      <p class="fav-next-text">These are the three they'd never give up. For everything else they eat, play with and wear:</p>
+      <a href="#shop" class="fav-next-link">See the full shopping list <span aria-hidden="true">↓</span></a>
+    </div>
   </div>
 </section>
 
@@ -1516,7 +1526,7 @@ footer {
       <span class="shop-group-label">On ShopMy</span>
         <a class="shop-row" href="https://shopmy.us/shop/collections/9770622" target="_blank" rel="noopener"><span class="shop-row-name italic">The curated collection</span><span class="shop-row-arrow" aria-hidden="true">→</span></a>
     </div>
-    <p class="shop-note">Some links are affiliate links, so we may earn a small commission at no extra cost to you.</p>
+    <p class="shop-note">Some links are affiliate links, so we may earn a small commission at no extra cost to you. Gifted products are noted. For supplements and food, what works for Ben and Ro may not be right for every dog — check with your vet.</p>
   </div>
 </section>
 

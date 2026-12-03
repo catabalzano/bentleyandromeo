@@ -850,22 +850,26 @@ h2.section-title em { font-style: italic; }
 .nav-links a { white-space: nowrap; }
 @media (max-width: 1100px) { #nav .nav-logo { font-size: 32px; padding: 0 24px; } .nav-links { gap: 20px; } }
 /* ── SHOP ── */
-.shop { background: var(--ink); padding: 100px 0; }
-@media (max-width: 600px) { .shop { padding: 64px 0; } }
-.shop .section-label { color: rgba(245,240,232,0.55); }
-.shop h2.section-title { color: var(--cream); }
-.shop-intro { font-size: 15px; font-weight: 300; color: rgba(245,240,232,0.7); max-width: 48ch; line-height: 1.75; margin-bottom: 48px; }
-.shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-.shop-card { display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 36px 32px; border: 1px solid rgba(245,240,232,0.2); color: var(--cream); text-decoration: none; transition: background 0.3s, border-color 0.3s; }
-.shop-card:hover { background: rgba(245,240,232,0.06); border-color: var(--clay); }
-.shop-card-where { font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--clay-light); }
-.shop-card-name { font-family: var(--display); font-style: italic; font-size: clamp(34px, 4vw, 48px); line-height: 1; }
-.shop-card-desc { font-size: 14px; font-weight: 300; color: rgba(245,240,232,0.65); line-height: 1.7; max-width: 38ch; }
-.shop-card-cta { margin-top: auto; padding-top: 10px; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; color: var(--cream); }
-a.shop-card:hover .shop-card-cta, .shop-card-links a:hover { color: var(--clay-light); }
-.shop-card-links { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
-.shop-card-links .shop-card-cta { margin-top: 0; text-decoration: none; }
-.shop-note { margin-top: 28px; font-size: 11px; font-weight: 300; font-style: italic; color: rgba(245,240,232,0.45); }
+.shop { background: var(--sage-bg); color: var(--ink); padding: 72px 0; }
+.shop-inner { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+@media (max-width: 900px) { .shop-inner { grid-template-columns: 1fr; gap: 36px; } .shop { padding: 56px 0; } }
+.shop-head { display: flex; gap: 28px; align-items: center; min-width: 0; }
+@media (max-width: 520px) { .shop-head { flex-direction: column; align-items: flex-start; gap: 20px; } }
+.shop-faces { display: flex; flex-shrink: 0; }
+.shop-faces img { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; border: 4px solid var(--sage-bg); display: block; }
+.shop-faces img + img { margin-left: -28px; }
+@media (max-width: 520px) { .shop-faces img { width: 84px; height: 84px; } .shop-faces img + img { margin-left: -22px; } }
+.shop .section-label { color: #3E5649; margin-bottom: 12px; }
+.shop h2.section-title { font-size: clamp(36px, 4vw, 50px); margin-bottom: 0; }
+.shop-links { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.shop-group { display: flex; flex-direction: column; gap: 10px; }
+.shop-group-label { font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #3E5649; }
+.shop-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.shop-pill { font-size: 13px; line-height: 1.2; padding: 12px 18px; background: var(--cream); color: var(--ink); border-radius: 100px; text-decoration: none; transition: background 0.2s, color 0.2s; }
+.shop-pill:hover { background: var(--ink); color: var(--cream); }
+.shop-pill.dark { background: var(--ink); color: var(--cream); font-weight: 500; padding: 12px 22px; }
+.shop-pill.dark:hover { background: var(--sage-deep); }
+.shop-note { margin: 0; font-size: 11px; font-weight: 300; font-style: italic; color: #3E5649; }
 
 /* ── COMING SOON ── */
 .coming-soon {
@@ -1482,30 +1486,35 @@ footer {
 
 <!-- SHOP -->
 <section class="shop" id="shop">
-  <div class="section-wrap">
-    <span class="section-label">Shop with us</span>
-    <h2 class="section-title reveal">Shop Ben &amp; Ro's <em>picks.</em></h2>
-    <p class="shop-intro reveal" style="transition-delay:0.1s">Everything they eat, chew, wear and nap on, all in one place.</p>
-    <div class="shop-grid reveal" style="transition-delay:0.15s">
-      <div class="shop-card">
-        <span class="shop-card-where">Amazon storefront</span>
-        <span class="shop-card-name">Amazon</span>
-        <span class="shop-card-desc">Their everyday essentials, from treats and toys to walk gear, with Prime shipping.</span>
-        <span class="shop-card-links">
-          <a class="shop-card-cta" href="https://www.amazon.com/shop/catabalzano/list/23GFCPYR3GYK9?ref_=aipsflist&amp;tag=catabalzanoin-20" target="_blank" rel="noopener">Favorites list one →</a>
-          <a class="shop-card-cta" href="https://www.amazon.com/shop/catabalzano/list/2Q3DHO5BLVBDP?ref_=aipsflist&amp;tag=catabalzanoin-20" target="_blank" rel="noopener">Favorites list two →</a>
-          <a class="shop-card-cta" href="https://www.amazon.com/shop/catabalzano/list/1CQ8EV277DVM7?ref_=aipsflist&amp;tag=catabalzanoin-20" target="_blank" rel="noopener">Dog Wellness →</a>
-          <a class="shop-card-cta" href="https://www.amazon.com/shop/catabalzano/list/31ZPDWVSL0KGL?ref_=aipsflist&amp;tag=catabalzanoin-20" target="_blank" rel="noopener">Puppy Fun &amp; Enrichment →</a>
-        </span>
+  <div class="section-wrap shop-inner">
+    <div class="shop-head">
+      <div class="shop-faces">
+        <img src="images/bentley.jpg" alt="Bentley">
+        <img src="images/romeo.jpg" alt="Romeo">
       </div>
-      <a class="shop-card" href="https://shopmy.us/shop/collections/9770622" target="_blank" rel="noopener">
-        <span class="shop-card-where">ShopMy collection</span>
-        <span class="shop-card-name">ShopMy</span>
-        <span class="shop-card-desc">Their curated favorites from across brands, hand-picked by Ben &amp; Ro.</span>
-        <span class="shop-card-cta">Shop on ShopMy →</span>
-      </a>
+      <div>
+        <span class="section-label">Shop with us</span>
+        <h2 class="section-title reveal">Shop what we <em>actually</em> use.</h2>
+      </div>
     </div>
-    <p class="shop-note">Some links are affiliate links, so we may earn a small commission at no extra cost to you.</p>
+    <div class="shop-links">
+      <div class="shop-group">
+        <span class="shop-group-label">Amazon lists</span>
+        <div class="shop-pills">
+          <a class="shop-pill" href="https://www.amazon.com/shop/catabalzano/list/1CQ8EV277DVM7?ref_=aipsflist&amp;tag=catabalzanoin-20" target="_blank" rel="noopener">Dog Wellness</a>
+          <a class="shop-pill" href="https://www.amazon.com/shop/catabalzano/list/31ZPDWVSL0KGL?ref_=aipsflist&amp;tag=catabalzanoin-20" target="_blank" rel="noopener">Puppy Fun &amp; Enrichment</a>
+          <a class="shop-pill" href="https://www.amazon.com/shop/catabalzano/list/23GFCPYR3GYK9?ref_=aipsflist&amp;tag=catabalzanoin-20" target="_blank" rel="noopener">Treats &amp; Cooking</a>
+          <a class="shop-pill" href="https://www.amazon.com/shop/catabalzano/list/2Q3DHO5BLVBDP?ref_=aipsflist&amp;tag=catabalzanoin-20" target="_blank" rel="noopener">Clothes</a>
+        </div>
+      </div>
+      <div class="shop-group">
+        <span class="shop-group-label">ShopMy</span>
+        <div class="shop-pills">
+          <a class="shop-pill dark" href="https://shopmy.us/shop/collections/9770622" target="_blank" rel="noopener">The curated collection →</a>
+        </div>
+      </div>
+      <p class="shop-note">Some links are affiliate links, so we may earn a small commission at no extra cost to you.</p>
+    </div>
   </div>
 </section>
 

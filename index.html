@@ -850,26 +850,28 @@ h2.section-title em { font-style: italic; }
 .nav-links a { white-space: nowrap; }
 @media (max-width: 1100px) { #nav .nav-logo { font-size: 32px; padding: 0 24px; } .nav-links { gap: 20px; } }
 /* ── SHOP ── */
-.shop { background: var(--sage-bg); color: var(--ink); padding: 72px 0; }
-.shop-inner { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 56px; align-items: center; }
-@media (max-width: 900px) { .shop-inner { grid-template-columns: 1fr; gap: 36px; } .shop { padding: 56px 0; } }
-.shop-head { display: flex; gap: 28px; align-items: center; min-width: 0; }
-@media (max-width: 520px) { .shop-head { flex-direction: column; align-items: flex-start; gap: 20px; } }
-.shop-faces { display: flex; flex-shrink: 0; }
-.shop-faces img { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; border: 4px solid var(--sage-bg); display: block; }
-.shop-faces img + img { margin-left: -28px; }
-@media (max-width: 520px) { .shop-faces img { width: 84px; height: 84px; } .shop-faces img + img { margin-left: -22px; } }
-.shop .section-label { color: #3E5649; margin-bottom: 12px; }
-.shop h2.section-title { font-size: clamp(36px, 4vw, 50px); margin-bottom: 0; }
-.shop-links { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
-.shop-group { display: flex; flex-direction: column; gap: 10px; }
-.shop-group-label { font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #3E5649; }
-.shop-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-.shop-pill { font-size: 13px; line-height: 1.2; padding: 12px 18px; background: var(--cream); color: var(--ink); border-radius: 100px; text-decoration: none; transition: background 0.2s, color 0.2s; }
-.shop-pill:hover { background: var(--ink); color: var(--cream); }
-.shop-pill.dark { background: var(--ink); color: var(--cream); font-weight: 500; padding: 12px 22px; }
-.shop-pill.dark:hover { background: var(--sage-deep); }
+.shop { background: var(--sage-bg); color: var(--ink); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 760px; }
+.shop-photo { position: relative; overflow: hidden; min-height: 100%; }
+.shop-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 62%; display: block; }
+.shop-body { padding: 88px max(40px, env(safe-area-inset-right,0px)) 88px 80px; display: flex; flex-direction: column; gap: 36px; min-width: 0; max-width: 640px; }
+.shop .section-label { color: #3E5649; margin-bottom: 16px; }
+.shop h2.section-title { font-size: clamp(44px, 5vw, 64px); margin-bottom: 0; }
+.shop-group { display: flex; flex-direction: column; }
+.shop-group-label { font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #3E5649; padding-bottom: 12px; }
+.shop-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 0; border-top: 1px solid #93A891; color: var(--ink); text-decoration: none; transition: color 0.2s, padding 0.3s; }
+.shop-group .shop-row:last-child { border-bottom: 1px solid #93A891; }
+.shop-row-name { font-family: var(--display); font-size: clamp(26px, 2.6vw, 34px); line-height: 1.1; }
+.shop-row-name.italic { font-style: italic; }
+.shop-row-arrow { font-size: 20px; transition: transform 0.3s; }
+.shop-row:hover { color: var(--sage-deep); padding-left: 8px; }
+.shop-row:hover .shop-row-arrow { transform: translateX(4px); }
 .shop-note { margin: 0; font-size: 11px; font-weight: 300; font-style: italic; color: #3E5649; }
+@media (max-width: 900px) {
+  .shop { grid-template-columns: 1fr; min-height: 0; }
+  .shop-photo { aspect-ratio: 1 / 1; }
+  .shop-photo img { object-position: center 70%; }
+  .shop-body { max-width: none; padding: 56px max(20px, env(safe-area-inset-right,0px)) 64px max(20px, env(safe-area-inset-left,0px)); gap: 32px; }
+}
 
 /* ── COMING SOON ── */
 .coming-soon {
@@ -1486,35 +1488,24 @@ footer {
 
 <!-- SHOP -->
 <section class="shop" id="shop">
-  <div class="section-wrap shop-inner">
-    <div class="shop-head">
-      <div class="shop-faces">
-        <img src="images/bentley.jpg" alt="Bentley">
-        <img src="images/romeo.jpg" alt="Romeo">
-      </div>
-      <div>
-        <span class="section-label">Shop with us</span>
-        <h2 class="section-title reveal">Shop what we <em>actually</em> use.</h2>
-      </div>
+  <div class="shop-photo"><img src="images/shop-bed.jpg" alt="Bentley and Romeo lying on a bed with their rope toy" loading="lazy"></div>
+  <div class="shop-body">
+    <div>
+      <span class="section-label">Shop with us</span>
+      <h2 class="section-title reveal">The <em>shopping</em> list.</h2>
     </div>
-    <div class="shop-links">
-      <div class="shop-group">
-        <span class="shop-group-label">Amazon lists</span>
-        <div class="shop-pills">
-          <a class="shop-pill" href="https://www.amazon.com/shop/catabalzano/list/1CQ8EV277DVM7?ref_=aipsflist&amp;tag=catabalzanoin-20" target="_blank" rel="noopener">Dog Wellness</a>
-          <a class="shop-pill" href="https://www.amazon.com/shop/catabalzano/list/31ZPDWVSL0KGL?ref_=aipsflist&amp;tag=catabalzanoin-20" target="_blank" rel="noopener">Puppy Fun &amp; Enrichment</a>
-          <a class="shop-pill" href="https://www.amazon.com/shop/catabalzano/list/23GFCPYR3GYK9?ref_=aipsflist&amp;tag=catabalzanoin-20" target="_blank" rel="noopener">Treats &amp; Cooking</a>
-          <a class="shop-pill" href="https://www.amazon.com/shop/catabalzano/list/2Q3DHO5BLVBDP?ref_=aipsflist&amp;tag=catabalzanoin-20" target="_blank" rel="noopener">Clothes</a>
-        </div>
-      </div>
-      <div class="shop-group">
-        <span class="shop-group-label">ShopMy</span>
-        <div class="shop-pills">
-          <a class="shop-pill dark" href="https://shopmy.us/shop/collections/9770622" target="_blank" rel="noopener">The curated collection →</a>
-        </div>
-      </div>
-      <p class="shop-note">Some links are affiliate links, so we may earn a small commission at no extra cost to you.</p>
+    <div class="shop-group">
+      <span class="shop-group-label">On Amazon</span>
+        <a class="shop-row" href="https://www.amazon.com/shop/catabalzano/list/1CQ8EV277DVM7?ref_=aipsflist&amp;tag=catabalzanoin-20" target="_blank" rel="noopener"><span class="shop-row-name">Dog Wellness</span><span class="shop-row-arrow" aria-hidden="true">→</span></a>
+        <a class="shop-row" href="https://www.amazon.com/shop/catabalzano/list/31ZPDWVSL0KGL?ref_=aipsflist&amp;tag=catabalzanoin-20" target="_blank" rel="noopener"><span class="shop-row-name">Puppy Fun &amp; Enrichment</span><span class="shop-row-arrow" aria-hidden="true">→</span></a>
+        <a class="shop-row" href="https://www.amazon.com/shop/catabalzano/list/23GFCPYR3GYK9?ref_=aipsflist&amp;tag=catabalzanoin-20" target="_blank" rel="noopener"><span class="shop-row-name">Treats &amp; Cooking</span><span class="shop-row-arrow" aria-hidden="true">→</span></a>
+        <a class="shop-row" href="https://www.amazon.com/shop/catabalzano/list/2Q3DHO5BLVBDP?ref_=aipsflist&amp;tag=catabalzanoin-20" target="_blank" rel="noopener"><span class="shop-row-name">Clothes</span><span class="shop-row-arrow" aria-hidden="true">→</span></a>
     </div>
+    <div class="shop-group">
+      <span class="shop-group-label">On ShopMy</span>
+        <a class="shop-row" href="https://shopmy.us/shop/collections/9770622" target="_blank" rel="noopener"><span class="shop-row-name italic">The curated collection</span><span class="shop-row-arrow" aria-hidden="true">→</span></a>
+    </div>
+    <p class="shop-note">Some links are affiliate links, so we may earn a small commission at no extra cost to you.</p>
   </div>
 </section>
 

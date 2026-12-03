@@ -177,7 +177,7 @@ body.menu-open { overflow: hidden; }
 body.menu-open #nav { z-index: 220; background: transparent; box-shadow: none; }
 body.menu-open #nav .nav-logo { visibility: hidden; }
 
-@media (max-width: 680px) {
+@media (max-width: 900px) {
   .nav-links { display: none; }
   .nav-logo { opacity: 1 !important; transform: none !important; pointer-events: auto !important; color: white; }
   #nav { background: transparent; padding: 20px max(20px, env(safe-area-inset-left,0px)); position: relative; }
@@ -188,7 +188,7 @@ body.menu-open #nav .nav-logo { visibility: hidden; }
 #nav, #nav.scrolled { background: var(--cream); box-shadow: 0 1px 0 rgba(24,18,14,0.08); }
 #nav .nav-logo, #nav .nav-links a, #nav .nav-cta { color: var(--ink); }
 #nav .nav-hamburger span { background: var(--ink); }
-@media (max-width: 680px) {
+@media (max-width: 900px) {
   #nav, #nav.scrolled { background: var(--cream); }
   .nav-logo { color: var(--ink); font-size: 30px; padding: 0; }
   #nav.scrolled .nav-logo { font-size: 30px; }
@@ -847,6 +847,26 @@ h2.section-title em { font-style: italic; }
   line-height: 1.6;
 }
 
+.nav-links a { white-space: nowrap; }
+@media (max-width: 1100px) { #nav .nav-logo { font-size: 32px; padding: 0 24px; } .nav-links { gap: 20px; } }
+/* ── SHOP ── */
+.shop { background: var(--ink); padding: 100px 0; }
+@media (max-width: 600px) { .shop { padding: 64px 0; } }
+.shop .section-label { color: rgba(245,240,232,0.55); }
+.shop h2.section-title { color: var(--cream); }
+.shop-intro { font-size: 15px; font-weight: 300; color: rgba(245,240,232,0.7); max-width: 48ch; line-height: 1.75; margin-bottom: 48px; }
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.shop-card { display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 36px 32px; border: 1px solid rgba(245,240,232,0.2); color: var(--cream); text-decoration: none; transition: background 0.3s, border-color 0.3s; }
+.shop-card:hover { background: rgba(245,240,232,0.06); border-color: var(--clay); }
+.shop-card-where { font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--clay-light); }
+.shop-card-name { font-family: var(--display); font-style: italic; font-size: clamp(34px, 4vw, 48px); line-height: 1; }
+.shop-card-desc { font-size: 14px; font-weight: 300; color: rgba(245,240,232,0.65); line-height: 1.7; max-width: 38ch; }
+.shop-card-cta { margin-top: auto; padding-top: 10px; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; color: var(--cream); }
+a.shop-card:hover .shop-card-cta, .shop-card-links a:hover { color: var(--clay-light); }
+.shop-card-links { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+.shop-card-links .shop-card-cta { margin-top: 0; text-decoration: none; }
+.shop-note { margin-top: 28px; font-size: 11px; font-weight: 300; font-style: italic; color: rgba(245,240,232,0.45); }
+
 /* ── COMING SOON ── */
 .coming-soon {
   background: var(--ink);
@@ -1260,11 +1280,12 @@ footer {
   <ul class="nav-links nav-left">
     <li><a href="#meet">Meet Ben &amp; Ro</a></li>
     <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#press">Press</a></li>
   </ul>
   <a href="#top" class="nav-logo">Bentley &amp; Romeo</a>
   <ul class="nav-links nav-right">
-    <li><a href="#press">Press</a></li>
     <li><a href="#favorites">Our Favorites</a></li>
+    <li><a href="#shop">Shop</a></li>
     <li><a href="#work" class="nav-cta">Work With Us</a></li>
   </ul>
   <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false">
@@ -1276,6 +1297,7 @@ footer {
   <a href="#portfolio" class="nav-drawer-link">Portfolio</a>
   <a href="#press" class="nav-drawer-link">Press</a>
   <a href="#favorites" class="nav-drawer-link">Our Favorites</a>
+  <a href="#shop" class="nav-drawer-link">Shop</a>
   <a href="#work" class="nav-drawer-link">Work With Us</a>
 </div>
 
@@ -1342,7 +1364,6 @@ footer {
     </div>
   </div>
 
-  <!-- Stat strip -->
 </section>
 
 <!-- PORTFOLIO -->
@@ -1458,6 +1479,36 @@ footer {
     <p class="fav-note reveal" style="transition-delay:0.25s">More favorites coming soon. Where applicable, links may be affiliate links — marked when they are. Gifted products are noted. For supplements and food, what works for Ben and Ro may not be right for every dog — check with your vet.</p>
   </div>
 </section>
+
+<!-- SHOP -->
+<section class="shop" id="shop">
+  <div class="section-wrap">
+    <span class="section-label">Shop with us</span>
+    <h2 class="section-title reveal">Shop Ben &amp; Ro's <em>picks.</em></h2>
+    <p class="shop-intro reveal" style="transition-delay:0.1s">Everything they eat, chew, wear and nap on, all in one place.</p>
+    <div class="shop-grid reveal" style="transition-delay:0.15s">
+      <div class="shop-card">
+        <span class="shop-card-where">Amazon storefront</span>
+        <span class="shop-card-name">Amazon</span>
+        <span class="shop-card-desc">Their everyday essentials, from treats and toys to walk gear, with Prime shipping.</span>
+        <span class="shop-card-links">
+          <a class="shop-card-cta" href="https://www.amazon.com/shop/catabalzano/list/23GFCPYR3GYK9?ref_=aipsflist&amp;tag=catabalzanoin-20" target="_blank" rel="noopener">Favorites list one →</a>
+          <a class="shop-card-cta" href="https://www.amazon.com/shop/catabalzano/list/2Q3DHO5BLVBDP?ref_=aipsflist&amp;tag=catabalzanoin-20" target="_blank" rel="noopener">Favorites list two →</a>
+          <a class="shop-card-cta" href="https://www.amazon.com/shop/catabalzano/list/1CQ8EV277DVM7?ref_=aipsflist&amp;tag=catabalzanoin-20" target="_blank" rel="noopener">Dog Wellness →</a>
+          <a class="shop-card-cta" href="https://www.amazon.com/shop/catabalzano/list/31ZPDWVSL0KGL?ref_=aipsflist&amp;tag=catabalzanoin-20" target="_blank" rel="noopener">Puppy Fun &amp; Enrichment →</a>
+        </span>
+      </div>
+      <a class="shop-card" href="https://shopmy.us/shop/collections/9770622" target="_blank" rel="noopener">
+        <span class="shop-card-where">ShopMy collection</span>
+        <span class="shop-card-name">ShopMy</span>
+        <span class="shop-card-desc">Their curated favorites from across brands, hand-picked by Ben &amp; Ro.</span>
+        <span class="shop-card-cta">Shop on ShopMy →</span>
+      </a>
+    </div>
+    <p class="shop-note">Some links are affiliate links, so we may earn a small commission at no extra cost to you.</p>
+  </div>
+</section>
+
 
 <section class="work" id="work">
   <div class="section-wrap">
@@ -1610,6 +1661,7 @@ footer {
       <li><a href="#press">Press</a></li>
       <li><a href="#work">Work With Us</a></li>
       <li><a href="#favorites">Our Favorites</a></li>
+      <li><a href="#shop">Shop</a></li>
       <li><a href="#brand">The Brand</a></li>
     </ul>
     <a href="https://www.instagram.com/itsbentleyandromeo/" target="_blank" class="foot-ig">@itsbentleyandromeo</a>

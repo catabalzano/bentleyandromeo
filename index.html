@@ -431,7 +431,9 @@ h2.section-title em { font-style: italic; }
 .dog-panel img { width:100%; height:auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; display:block; transition: transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94); }
 .dog-panel:hover img { transform: scale(1.04); }
 .dog-panel-overlay { position:absolute; bottom:0; left:0; right:0; background: linear-gradient(to top, rgba(24,18,14,0.92) 0%, rgba(24,18,14,0.38) 45%, transparent 100%); display:flex; flex-direction:column; justify-content:flex-end; padding:44px 40px; transition: background 0.5s; }
-.dog-panel:hover .dog-panel-overlay { background: linear-gradient(to top, rgba(24,18,14,0.96) 0%, rgba(24,18,14,0.52) 50%, rgba(24,18,14,0.1) 100%); }
+.dog-panel-overlay { top:0 !important; isolation:isolate; background: linear-gradient(to top, rgba(24,18,14,0.9) 0%, rgba(24,18,14,0.55) 28%, rgba(24,18,14,0.18) 52%, rgba(24,18,14,0) 75%) !important; }
+.dog-panel-overlay::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background: linear-gradient(to top, rgba(24,18,14,0.45) 0%, rgba(24,18,14,0.3) 40%, rgba(24,18,14,0) 85%); opacity:0; transition: opacity 0.6s ease; }
+.dog-panel:hover .dog-panel-overlay::before { opacity:1; }
 .dog-panel-num { font-family:var(--display); font-size:11px; font-style:italic; color:var(--clay); letter-spacing:0.08em; margin-bottom:10px; }
 .dog-panel-vibe { font-family:var(--body); font-size:10px; font-weight:500; letter-spacing:0.18em; text-transform:uppercase; color:rgba(245,240,232,0.45); margin-bottom:8px; }
 .dog-panel-name { font-family:var(--display); font-size:clamp(44px,5.5vw,70px); font-style:italic; font-weight:400; color:var(--cream); line-height:0.95; margin-bottom:16px; letter-spacing:-0.02em; }

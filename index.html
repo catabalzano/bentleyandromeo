@@ -9,7 +9,7 @@
 <link rel="shortcut icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Cedarville+Cursive&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Cedarville+Cursive&family=Chewy&family=Abril+Fatface&family=Josefin+Sans:wght@400;600&family=Montserrat:wght@300;400;500;600&display=swap">
 
 <style>
 :root {
@@ -859,7 +859,7 @@ h2.section-title em { font-style: italic; }
 /* Portfolio: biscuit paw-print walking trail in the background */
 .portfolio { position: relative; isolation: isolate; }
 .portfolio > .section-wrap { position: relative; z-index: 1; }
-.paw-trail { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.32; clip-path: inset(-190px 0 -260px 0); }
+.paw-trail { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.46; clip-path: inset(-190px 0 -260px 0); }
 .paw-trail svg { position: absolute; width: var(--paw, 40px); height: var(--paw, 40px); }
 /* Favorites → leads into the shopping list */
 .fav-next { margin-top: 48px; padding-top: 36px; border-top: 1px solid rgba(24,18,14,0.1); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
@@ -868,6 +868,15 @@ h2.section-title em { font-style: italic; }
 .fav-next-link:hover { background: var(--ink); color: var(--cream); }
 .favorites { padding-bottom: 80px; }
 .favorites .fav-grid { margin-top: 44px; }
+/* Media kit download button */
+.mediakit-btn { display: inline-flex; align-items: center; gap: 10px; margin: 4px 0 32px; padding: 14px 22px; background: var(--clay); color: #FFFFFF; font-family: var(--body); font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: background 0.2s; }
+.mediakit-btn:hover { background: var(--ink); color: #FFFFFF; }
+.mediakit-size { font-size: 10px; letter-spacing: 0.08em; opacity: 0.8; text-transform: none; }
+/* Paw trail: Work With Us walking up into the shopping list's orange (never over the photo) */
+.work { position: relative; z-index: 2; }
+.work > .section-wrap { position: relative; z-index: 1; }
+.paw-trail-work { clip-path: inset(-320px 0 0 0); opacity: 0.55; }
+@media (max-width: 900px) { .paw-trail-work { display: none; } }
 /* ── SHOP ── */
 .shop { background: var(--sage-bg); color: var(--ink); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 760px; }
 .shop-photo { position: relative; overflow: hidden; min-height: 100%; }
@@ -1298,6 +1307,29 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* ── MEDIA KIT LOOK · MARIGOLD ── */
+:root{ --body:'Montserrat',system-ui,sans-serif; --display:'Abril Fatface',Georgia,serif; --bubble:'Chewy','Arial Rounded MT Bold',cursive; --label:'Josefin Sans',system-ui,sans-serif; }
+:root{ --ink:#1C1A18; --ink-mid:#4A4540; --ink-soft:#7A736C; --cream:#FAF8F5; --cream-dark:#FDF0E6; --white:#FFFFFF; --clay:#E8790F; --clay-light:#F9C784; --sage-bg:#F7A531;
+ --shadow:#FFD24D; --head:#E8790F; --strip-bg:#F7A531; --strip-fg:#FFFFFF; --shop-bg:#F7A531; --shop-fg:#FFFFFF; --shop-fg2:#FFF4E0; --shop-line:rgba(255,255,255,.5); }
+body{ font-family: var(--body); }
+h2.section-title, .meet-tagline, .dog-panel-name, .coming-soon h2 { font-family: var(--bubble) !important; font-style: normal !important; font-weight: 400 !important; letter-spacing: 0.005em !important; line-height: 1.02 !important; }
+h2.section-title em, .coming-soon h2 em, .dog-panel-name em, .meet-tagline em { font-style: normal !important; color: inherit !important; }
+.section-label, .dog-panel-vibe, .shop-group-label, .press-pub, .fav-card-who, .values-strip span, .nav-links a, .nav-cta, .port-tab, .stat-desc, .fav-next-link { font-family: var(--label) !important; letter-spacing: 0.26em !important; }
+.section-label { font-weight: 400 !important; font-size: 11px !important; }
+.fav-card-name, .press-title, .shop-row-name, .fav-next-text, .dog-panel-num { font-style: normal !important; }
+.values-strip { background: var(--strip-bg) !important; }
+.values-strip span { color: var(--strip-fg) !important; font-weight: 600 !important; }
+.values-strip .dot { background: var(--strip-fg) !important; opacity: .5; }
+.shop { background: var(--shop-bg) !important; }
+.shop .section-label, .shop-group-label, .shop-note { color: var(--shop-fg2) !important; }
+.shop-row { border-color: var(--shop-line) !important; color: var(--shop-fg) !important; }
+.fav-next-link { border-color: var(--ink) !important; }
+h2.section-title, h2.section-title em, .coming-soon h2, .coming-soon h2 em { color: var(--head) !important; text-shadow: 4px 4px 0 var(--shadow) !important; }
+h2.section-title em, .coming-soon h2 em { text-shadow: inherit !important; }
+.portfolio { --head:#F7A531; --shadow:#E8590C; }
+.shop { --head:#FFFFFF; --shadow:#E8790F; }
+.dog-panel-name { color:#FFFFFF !important; text-shadow: 4px 4px 0 #E8790F !important; }
 </style>
 
 <!-- NAV -->
@@ -1526,6 +1558,7 @@ footer {
 
 
 <section class="work" id="work">
+  <div class="paw-trail paw-trail-work" id="paw-trail-work" aria-hidden="true"></div>
   <div class="section-wrap">
     <span class="section-label">Partnerships</span>
     <h2 class="section-title reveal">Work <em>with us.</em></h2>
@@ -1580,6 +1613,7 @@ footer {
       <div class="inquiry-form reveal" style="transition-delay:0.15s">
         <h3>Start a conversation.</h3>
         <p class="form-sub">Tell us about your project. We'll get back to you within a few days.<br>Or email directly: <a href="mailto:hello@bycontentbeast.com" style="color:var(--clay)">hello@bycontentbeast.com</a></p>
+        <a class="mediakit-btn" href="Bentley-and-Romeo-Media-Kit.pdf" download="Bentley-and-Romeo-Media-Kit.pdf"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download our media kit <span class="mediakit-size">PDF · 5 MB</span></a>
         <form id="inquiryForm" onsubmit="handleForm(event)">
           <div class="form-row">
             <div class="form-group">
@@ -1679,6 +1713,7 @@ footer {
       <li><a href="#shop">Shop</a></li>
       <li><a href="#brand">The Brand</a></li>
     </ul>
+    <a href="Bentley-and-Romeo-Media-Kit.pdf" download class="foot-ig">Media kit (PDF)</a>
     <a href="https://www.instagram.com/itsbentleyandromeo/" target="_blank" class="foot-ig">@itsbentleyandromeo</a>
   </div>
   <div class="foot-bottom">
@@ -1822,9 +1857,9 @@ function handleEmail(e) {
     layer.textContent='';
     var wrap=sec.querySelector('.section-wrap'), sr=sec.getBoundingClientRect(), wr=wrap.getBoundingClientRect();
     var gutter=Math.max(16, sr.right-(wr.right-parseFloat(getComputedStyle(wrap).paddingRight)));
-    var narrow=gutter<80, size=narrow?Math.min(22,gutter-6):40;
+    var narrow=gutter<80, size=narrow?Math.min(26,gutter-4):50;
     layer.style.setProperty('--paw',size+'px');
-    var gx=w-gutter/2, step=narrow?46:100, side=narrow?3:16;
+    var gx=w-gutter/2, step=narrow?40:82, side=narrow?3:18;
     // narrow screens: walk up the right-hand margin; wide screens: one diagonal from bottom-left to top-right
     var pts=[], i, t;
     if(narrow){ for(i=0;i<=200;i++){ t=i/200; pts.push({x:gx, y:(h+200)-(h+360)*t}); } }
@@ -1850,6 +1885,37 @@ function handleEmail(e) {
   var timer; function later(){ clearTimeout(timer); timer=setTimeout(draw,150); }
   window.addEventListener('resize',later); window.addEventListener('load',draw);
   if(window.ResizeObserver) new ResizeObserver(later).observe(sec);
+  draw();
+})();
+</script>
+<script>
+(function(){
+  var sec=document.getElementById('work'), layer=document.getElementById('paw-trail-work'), shop=document.getElementById('shop');
+  if(!sec||!layer||!shop) return;
+  var NS='http://www.w3.org/2000/svg';
+  function draw(){
+    layer.textContent='';
+    var w=sec.clientWidth; if(w<=900) return;
+    var size=40, step=74, side=9;
+    var photo=shop.querySelector('.shop-photo'); var minX=(photo?photo.getBoundingClientRect().right-sec.getBoundingClientRect().left:w/2)+size*0.75;
+        // from the right edge of the screen, on a straight diagonal up to where the photo meets the orange
+    var pts=[], i, segs=[], total=0;
+    for(i=0;i<=40;i++){ var t=i/40, u=1-t; pts.push({x:(w+30)*u+minX*t, y:210*u+(-40)*t}); }
+    for(i=0;i<pts.length-1;i++){ var L=Math.hypot(pts[i+1].x-pts[i].x,pts[i+1].y-pts[i].y); segs.push(L); total+=L; }
+    for(var d=0,k=0; d<=total; d+=step,k++){
+      var rem=d, si=0; while(si<segs.length-1 && rem>segs[si]){ rem-=segs[si]; si++; }
+      var A=pts[si], B=pts[si+1], t=rem/segs[si], ang=Math.atan2(B.y-A.y,B.x-A.x), off=(k%2?1:-1)*side;
+      var x=A.x+(B.x-A.x)*t+Math.cos(ang+Math.PI/2)*off, y=A.y+(B.y-A.y)*t+Math.sin(ang+Math.PI/2)*off;
+      var svg=document.createElementNS(NS,'svg'), use=document.createElementNS(NS,'use');
+      use.setAttribute('href','#paw-print'); svg.appendChild(use);
+      svg.style.width=svg.style.height=size+'px';
+      svg.style.left=(x-size/2)+'px'; svg.style.top=(y-size/2)+'px';
+      svg.style.transform='rotate('+(ang*180/Math.PI+90)+'deg)';
+      layer.appendChild(svg);
+    }
+  }
+  var tm; function later(){ clearTimeout(tm); tm=setTimeout(draw,150); }
+  window.addEventListener('resize',later); window.addEventListener('load',draw);
   draw();
 })();
 </script>
